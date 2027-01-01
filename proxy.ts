@@ -21,6 +21,12 @@ export function proxy(request: NextRequest) {
   // Enter the exact anonymous shell whose runtime/lazy assets are saved together.
   // This keeps a first online local visit usable immediately after disconnection.
   if (pathname === "/offline" || pathname === "/offline/") return NextResponse.redirect(new URL("/index.html" + search, request.url));
+  // Only this server-to-server POST uses ECDSA authentication instead of a browser session.
+  // Its handler verifies the signature, signed audience and timestamp before any database access.
+  if (pathname === "/api/dayline" && request.method === "POST" &&
+      /^[A-Za-z0-9+/]{86}==$/.test(request.headers.get("x-dayline-signature") || "")) {
+    return NextResponse.next();
+  }
   const sessionCookie = request.cookies.get(ORBIT_SESSION_COOKIE)?.value;
   const user = verifyOrbitSession(sessionCookie);
 
