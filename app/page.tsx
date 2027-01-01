@@ -1716,6 +1716,7 @@ export default function Home({ initialView = "today", initialProjectId = null, i
         <button className="create-button" onClick={openNewTask}><Plus size={19} strokeWidth={2.4} /> Add task <kbd>Q</kbd></button>
 
         <nav className="main-nav" aria-label="Primary navigation">
+          <a href="https://dayline-planner.ajmillertperez562.chatgpt.site/" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",borderRadius:10,color:"inherit",textDecoration:"none",fontWeight:600}} title="Open Dayline in a new tab"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="#e96839"><path d="M1 11a9 9 0 1 1 18 0zM2 13h16l-1 2H3zm3 4h10l-2 2H7z"/></svg>Dayline</a>
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
