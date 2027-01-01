@@ -34,6 +34,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           {query.error === "invalid" && <p className="login-error" role="alert">The username or password is incorrect. Please try again.</p>}
           <button className="login-submit" type="submit">Sign in <ArrowRight size={18} /></button>
           <a href="/offline" className="secondary-button">Open browser-only workspace</a>
+          <a className="secondary-button" href="https://dayline-planner.ajmillertperez562.chatgpt.site/" target="_blank" rel="noopener noreferrer">Open Dayline planner</a>
           <p className="login-device-note"><Cloud size={15} /> Tasks and projects sync securely anywhere you sign in.</p>
         </form>
       </section>
